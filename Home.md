@@ -26,9 +26,11 @@ rA<-readRDS(system.file("extdata", "IBD.data.rds", package = "DIALOGUE"))
 R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "~/Desktop/DIALOGUE.results/")
 ```
 
+See ```?DIALOGUE::DIALOGUE.run``` for more information.
+
 # General notes
 
-DIALOGUE will identify multicellular progams, such that each program has a cell-type-specific component. It will generate figures to depict the association between the different cell-type-components of each multicellular program.
+DIALOGUE will identify multicellular programs, such that each program has a cell-type-specific component. It will generate figures to depict the association between the different cell-type-components of each multicellular program.
 
 # Citation
 
