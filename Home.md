@@ -30,7 +30,7 @@ See ```?DIALOGUE::DIALOGUE.run``` for more information.
 
 # General notes
 
-DIALOGUE will identify multicellular programs, such that each program has a cell-type-specific component. It will generate figures to depict the association between the different cell-type-components of each multicellular program.
+DIALOGUE will identify multicellular programs, such that each program will have different cell-type-specific components. It will generate figures to depict the association between the different cell-type-components of each multicellular program.
 
 # Citation
 
