@@ -17,13 +17,13 @@ rA<-readRDS(system.file("extdata", "toy.example.rds", package = "DIALOGUE"))
 ```
 Find multicellular programs:
 ```
-R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "~/Desktop/DIALOGUE.results/")
+R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "DIALOGUE.results/")
 ```
 
 You can also reproduce the colon/IBD multicellular program reported in our paper using the following code 
 ```
 rA<-readRDS(system.file("extdata", "IBD.data.rds", package = "DIALOGUE"))
-R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "~/Desktop/DIALOGUE.results/")
+R<-DIALOGUE.run(rA = rA,main = "IBD",k = 2,results.dir = "DIALOGUE.results/")
 ```
 
 See ```?DIALOGUE::DIALOGUE.run``` for more information.
