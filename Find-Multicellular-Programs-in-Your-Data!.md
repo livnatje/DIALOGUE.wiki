@@ -7,8 +7,11 @@ Run ```make.cell.type(name,tpm,samples,cellQ,X,conf)``` to generate a cell.type 
 
 `tpm (m x n)` gene expression or any type of single-cell profiling (mxn)
 
-`samples (nx1)` the sample identify of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPS)
+`samples (n x r)` the sample identify of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPs)
 
-`cellQ (nx1)` cell quality measures as the number of reads/genes detected, as well as additional covariates 
+`cellQ (n x 1)` cell quality measures as the number of reads/genes detected, as well as additional covariates 
 
-`X (kxn)` features matrix that will be used as the "original feature space"; these can be PCs, NMF components, the gene expression matrix or any other representation. 
+`X (k1 x n)` features matrix that will be used as the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`.
+
+Given a list of these cell.type objects DIALOGUE will then identify the top k MCPs in the data.
+
