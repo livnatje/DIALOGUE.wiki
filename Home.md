@@ -13,8 +13,7 @@ DIALOGUE is a dimensionality reduction approach that uses cross-cell-type associ
 
 To install you can either use ```devtools::install_github("DIALOGUE",your_user_name)``` or ```devtools::install("DIALOGUE")```
 
-[**The example page demonstrates.**](https://github.com/livnatje/DIALOGUE/wiki/Example)
-[**The example**](https://github.com/livnatje/DIALOGUE/wiki/Find-Multicellular-Programs-in-Your-Data!)
+Here you can find simple step-by-step examples on [**existing data**](https://github.com/livnatje/DIALOGUE/wiki/Example) and [**new data**](https://github.com/livnatje/DIALOGUE/wiki/Find-Multicellular-Programs-in-Your-Data!)
 
 # General notes
 
