@@ -1,17 +1,4 @@
-# **Welcome to the DIALOGUE!**
-
-DIALOGUE is a dimensionality reduction approach that uses cross-cell-type associations to identify multicellular programs and map the cell transcriptome as a function of its environment. Given single-cell data, it combines penalized matrix decomposition with multilevel modeling, to identify generalizable multicellular programs and examines their association with specific phenotypes of interest. By doing so it also robustly recovers spatial information and can characterize the cell environment based only based on its transcriptome.
-
-<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/DIALOGUEoverview.png" width=400 />
-
-# **Requirements**
-
-* R (tested in R version 3.4.0).
-* R libraries: lme4, lmerTest, PMA, plyr, matrixStats, psych, stringi, RColorBrewer, unikn, reshape2, ggplot2
-
-# **Quick start**
-
-To install you can either use ```devtools::install_github("DIALOGUE",your_user_name)``` or ```devtools::install("DIALOGUE")```
+# **Toy example**
 
 The data for testing is provided in the 
 [Single Cell Portal](https://singlecell.broadinstitute.org/single_cell/study/SCP958/dialogue#study-download)
@@ -21,6 +8,15 @@ To run a toy example, download the toy example data
 ```
 rA<-readRDS(system.file("extdata", "toy.example.rds", package = "DIALOGUE"))
 ```
+
+```rA``` is a list of three cell types, denoted as A, B, and C.
+```summary(rA)
+  Length Class     Mode
+A 1      cell.type S4  
+B 1      cell.type S4  
+C 1      cell.type S4  
+```
+
 Find multicellular programs:
 ```
 R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "DIALOGUE.results/")
