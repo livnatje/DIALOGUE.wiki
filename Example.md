@@ -21,9 +21,15 @@ R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "DIALOGUE.resul
 ```
 `k` denotes the number of multicellular programs (MCPs) that will be identified. The different MCPs are not correlated with one another, and the cross-cell-type correlations observed within an MCP usually decreases with k, such that the first few MCPs depict most of the multicellular co-expression. DIALOGUE will always find the same MCPs or a subset of them, no matter which k is used.
 
+You can also reproduce the colon/IBD MCPs reported in our paper using the following code 
+```
+rA<-readRDS(system.file("extdata", "IBD.data.rds", package = "DIALOGUE"))
+R<-DIALOGUE.run(rA = rA,main = "IBD",k = 2,results.dir = "DIALOGUE.results/")
+```
+
 ## Output
 
-DIALOGUE will identify multicellular programs (MCPs), such that each MCP will have different cell-type-specific components. The output `R` is a list with the following components:
+DIALOGUE will identify multicellular programs (MCPs), such that each MCP will have different cell-type-specific components. The output `R` consists of the following components:
 
 `sig` - the multicellular programs (MCPs), given as a list of signatures;
 
@@ -32,11 +38,5 @@ DIALOGUE will identify multicellular programs (MCPs), such that each MCP will ha
 `gene.pval` - the cross-cell-type p-values of each gene in the MCP;
 
 `pref` - the correlation (R) and association (mixed-effects p-value) between the cell-type-specific components of each MCP.
-
-You can also reproduce the colon/IBD MCPs reported in our paper using the following code 
-```
-rA<-readRDS(system.file("extdata", "IBD.data.rds", package = "DIALOGUE"))
-R<-DIALOGUE.run(rA = rA,main = "IBD",k = 2,results.dir = "DIALOGUE.results/")
-```
 
 See ```?DIALOGUE::DIALOGUE.run``` for more information.
