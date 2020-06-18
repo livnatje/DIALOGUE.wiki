@@ -1,13 +1,13 @@
 The data for testing is provided in the 
 [Single Cell Portal](https://singlecell.broadinstitute.org/single_cell/study/SCP958/dialogue#study-download)
-(make sure to download and uncompress the package to the DIALOGUE directory).
+(download and uncompress the package to the DIALOGUE directory).
 
 To run a toy example, download the toy example data
 ```
 rA<-readRDS(system.file("extdata", "toy.example.rds", package = "DIALOGUE"))
 ```
 
-```rA``` is a list of three cell types, denoted as A, B, and C.
+`rA` is a list of three cell types, denoted as A, B, and C.
 ```summary(rA)
   Length Class     Mode
 A 1      cell.type S4  
@@ -20,6 +20,8 @@ Find multicellular programs:
 R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "DIALOGUE.results/")
 ```
 `k` denotes the number of multicellular programs (MCPs) that will be identified. The different MCPs are not correlated with one another, and the cross-cell-type correlations observed within an MCP usually decreases with k, such that the first few MCPs depict most of the multicellular co-expression. DIALOGUE will always find the same MCPs or a subset of them, no matter which k is used.
+
+*Output*
 
 DIALOGUE will identify multicellular programs (MCPs), such that each MCP will have different cell-type-specific components. The output `R` is a list with the following components:
 
