@@ -39,6 +39,6 @@ DIALOGUE will identify multicellular programs (MCPs), such that each MCP will ha
 
 `pref` - the correlation (R) and association (mixed-effects p-value) between the cell-type-specific components of each MCP.
 
-![UCprogram](https://github.com/livnatje/DIALOGUE/blob/master/Images/UCprogram-01.png)
+![UCprogram](https://github.com/livnatje/DIALOGUE/blob/master/Images/UCprogram.png)
 
 See ```?DIALOGUE::DIALOGUE.run``` for more information.
