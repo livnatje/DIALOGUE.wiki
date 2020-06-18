@@ -21,7 +21,7 @@ R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "DIALOGUE.resul
 ```
 `k` denotes the number of multicellular programs (MCPs) that will be identified. The different MCPs are not correlated with one another, and the cross-cell-type correlations observed within an MCP usually decreases with k, such that the first few MCPs depict most of the multicellular co-expression. DIALOGUE will always find the same MCPs or a subset of them, no matter which k is used.
 
-*Output*
+## Output
 
 DIALOGUE will identify multicellular programs (MCPs), such that each MCP will have different cell-type-specific components. The output `R` is a list with the following components:
 
