@@ -15,3 +15,7 @@ Run ```make.cell.type(name,tpm,samples,cellQ,X,conf)``` to generate a cell.type 
 
 Given a list of these cell.type objects DIALOGUE will then identify the top k MCPs in the data.
 
+```
+R<-DIALOGUE.run(rA = rA,main = "My.data",k = 2,results.dir = "DIALOGUE.results/")
+```
+
