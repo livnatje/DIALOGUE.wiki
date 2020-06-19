@@ -12,5 +12,7 @@ In case there is a specific feature or phenotype of interest DIALOGUE will plot 
 
 <img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/Screen%20Shot%202020-06-19%20at%201.23.32%20PM.png"  width=600 />
 
+here, for example, we can see that the MCP identified in colon samples is higher in the disease state (UC).
+
 
 
