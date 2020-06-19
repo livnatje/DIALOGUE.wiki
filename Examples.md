@@ -31,6 +31,7 @@ R<-DIALOGUE.run(rA = rA,main = "IBD",k = 2,results.dir = "DIALOGUE.results/")
 ```
 
 The output will include the `MCPs`
+
 ```R
 > summary(R$MCPs)
      Length Class  Mode
@@ -39,16 +40,17 @@ MCP2 10     -none- list
 MCP3 10     -none- list
 MCP4 10     -none- list
 MCP5 10     -none- list
+
 > summary(R$MCPs$MCP1)
                  Length Class  Mode     
-TA1.down         90     -none- character
 TA1.up           87     -none- character
-TA2.down         99     -none- character
 TA2.up           98     -none- character
-Macrophages.down 85     -none- character
 Macrophages.up   39     -none- character
-CD8.down         81     -none- character
 CD8.up           89     -none- character
-CD4.down         90     -none- character
 CD4.up           76     -none- character
+TA1.down         90     -none- character
+TA2.down         99     -none- character
+Macrophages.down 85     -none- character
+CD8.down         81     -none- character
+CD4.down         90     -none- character
 ``
