@@ -4,7 +4,7 @@ It is usually recommended to also provide a more compact representation of the g
 
 The input is provided as `cell.type` objects, each representing a specific cell type or subtype. You can generate these objects with
 
-```
+```R
 make.cell.type(name = "Cell.type.name",tpm,samples,X,metadata)
 ```
 
@@ -22,7 +22,7 @@ See `?DIALOGUE::make.cell.type` for more information.
 
 Generate a list of the `cell.type` objects you want to include in the analysis (see this as an example). Decide how many MCPs you want to identify (k), and call:
 
-```
+```R
 R<-DIALOGUE.run(rA = rA,main = "My.data",k = 3,results.dir = "DIALOGUE.results/", conf = c("gender","sample.quality"))
 ```
 
