@@ -1,8 +1,8 @@
-The data for testing is provided in the 
+To run a toy example, download the data from
 [Single Cell Portal](https://singlecell.broadinstitute.org/single_cell/study/SCP958/dialogue#study-download)
-(download and uncompress the package to the DIALOGUE directory).
 
-To run a toy example, download the toy example data
+After downloading and uncompressing the package to the DIALOGUE directory
+
 ```
 rA<-readRDS(system.file("extdata", "toy.example.rds", package = "DIALOGUE"))
 ```
