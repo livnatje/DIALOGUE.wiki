@@ -1,0 +1,52 @@
+As input DIALOGUE gets single-cell transcriptomes of different cell types. Because the number of samples is usually much smaller than the number of genes in the data, it is usually recommended to also provide a more compact representation of the gene expression, for example, the first Principle Components (PCs) based on the PCA of each cell type.
+
+The input is provided as `cell.type` objects, each representing a specific cell type or subtype. You can generate these objects with
+
+```
+make.cell.type(name = "Cell.type.name",tpm,samples,cellQ,X,conf)
+```
+
+*Input*
+`name` cell type name (e.g., "macrophage", "DC", etc.)
+
+`tpm (m x n)` gene expression or any type of single-cell profiling (mxn)
+
+`samples (n x r)` the sample identity of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPs)
+
+`cellQ (n x 1)` cell quality measures as the number of reads/genes detected, as well as additional covariates 
+
+`X (k1 x n)` features matrix that will be used as the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`.
+
+See `?DIALOGUE::make.cell.type` for more information.
+
+Generate a list of the `cell.type` objects you want to include in the analysis (see this as an example). Decide how many MCPs you want to identify (k), and call:
+
+```
+R<-DIALOGUE.run(rA = rA,main = "My.data",k = 3,results.dir = "DIALOGUE.results/")
+```
+
+`k` specifies the number of multicellular programs (MCPs) that will be identified, but DIALOGUE will always find the same MCPs or a subset of them, no matter which k is used.
+
+See ```?DIALOGUE::DIALOGUE.run``` for more information.
+
+## Output
+
+DIALOGUE will identify sets of co-regulated genes across the different cell types, which we call multicellular programs (MCPs). Each MCP consists of cell-type-specific gene subsets.
+
+The output `R` includes:
+
+`sig` - the multicellular programs (MCPs), given as a list of signatures;
+
+`scores` - the MCPs' scores in each cell;
+
+`gene.pval` - the cross-cell-type p-values of each gene in the MCP;
+
+`pref` - the correlation (R) and association (mixed-effects p-value) between the cell-type-specific components of each MCP.
+
+DIALOGUE will visualize the association between the MCP components, as shown here for the ulcerative colitis MCP we identified
+
+<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/UCprogram.png" width=400 />
+
+And show the MCPs' composition
+
+
