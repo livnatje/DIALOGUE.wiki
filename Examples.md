@@ -3,12 +3,13 @@ To run a toy example, download the data from
 
 After downloading and uncompressing the package to the DIALOGUE directory
 
-```
+```R
 rA<-readRDS(system.file("extdata", "toy.example.rds", package = "DIALOGUE"))
 ```
 
 `rA` is a list of three cell types, denoted as A, B, and C.
-```summary(rA)
+```R
+summary(rA)
   Length Class     Mode
 A 1      cell.type S4  
 B 1      cell.type S4  
@@ -16,12 +17,12 @@ C 1      cell.type S4
 ```
 
 Find multicellular programs:
-```
+```R
 R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "DIALOGUE.results/")
 ```
 
 You can also reproduce the colon MCPs reported in our paper using the following code 
-```
+```R
 # Download the data
 rA<-readRDS(system.file("extdata", "IBD.data.rds", package = "DIALOGUE"))
 
@@ -29,10 +30,11 @@ rA<-readRDS(system.file("extdata", "IBD.data.rds", package = "DIALOGUE"))
 R<-DIALOGUE.run(rA = rA,main = "IBD",k = 2,results.dir = "DIALOGUE.results/")
 ```
 
-The output will include the gene sets in each of the MCPs
+The output will include the `MCPs`
+
 
 The `scores` of each MCP in each cell type 
-```
+```R
 summary(R$scores)
             Length Class      Mode
 TA1         9      data.frame list
