@@ -24,6 +24,7 @@ You can also reproduce the colon/IBD MCPs reported in our paper using the follow
 ```
 # Download the data
 rA<-readRDS(system.file("extdata", "IBD.data.rds", package = "DIALOGUE"))
-# Call DIALOGUE
+
+# Find MCPs
 R<-DIALOGUE.run(rA = rA,main = "IBD",k = 2,results.dir = "DIALOGUE.results/")
 ```
