@@ -46,3 +46,5 @@ The output `R` includes:
 
 `pref` - the correlation (R) and association (mixed-effects p-value) between the cell-type-specific components of each MCP.
 
+DIALOGUE will also generate different plots as explained [here](https://github.com/livnatje/DIALOGUE/wiki/Visualization).
+
