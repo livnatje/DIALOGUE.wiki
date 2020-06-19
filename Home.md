@@ -15,7 +15,7 @@ To install you can either use ```devtools::install_github("DIALOGUE",your_user_n
 
 Here you can find simple step-by-step examples on [**existing data**](https://github.com/livnatje/DIALOGUE/wiki/Example) and [**new data**](https://github.com/livnatje/DIALOGUE/wiki/Find-Multicellular-Programs-in-Your-Data!).
 
-In a nutshell, the input will include the single-cell transcriptomes of different cell types, usually together with some more compact representation (e.g., PCs). The output will be multicellular programs (MCPs) of co-regulated genes across the different cell types. Each MCP consists of cell-type-specific gene subsets. For more specific cell-cell "interactions" you can run the pairwise version, using the data of two cell types of interest as input. DIALOGUE can also identify MCPs that span more multiple cell types (see **_Jerby-Arnon and Regev BioRxiv 2020_** for examples on 5 and 6 cell types). 
+In a nutshell, the **input** will include the single-cell transcriptomes of different cell types, usually together with some more compact representation (e.g., PCs). The **output** will be multicellular programs (MCPs) of co-regulated genes across the different cell types. Each MCP consists of cell-type-specific gene subsets. For more specific cell-cell "interactions" you can run the pairwise version, using the data of two cell types of interest as input. DIALOGUE can also identify MCPs that span more multiple cell types (see **_Jerby-Arnon and Regev BioRxiv 2020_** for examples on 5 and 6 cell types). 
 
 # Citation
 
