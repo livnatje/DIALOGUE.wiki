@@ -16,7 +16,7 @@ Where `name` is the cell type name (e.g., "macrophage", "DC", etc.);
 
 `X (k1 x n)` features matrix that will be used as the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`, and preform the initial dimensionality reduction when using only cells of specific type or subtype.
 
-`metadata (n x k2)` includes any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former (see `conf` below) and examine the association of the resulting MCPs with the latter. It will always control for technical variability using the log-transformed number of reads/genes detected, which you can also provide as a `cellQ` column on the metadata.
+`metadata (n x k2)` includes any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former (see `conf` below) and examine the association of the resulting MCPs with the latter. It will always control for technical variability using the scaled log-transformed number of reads/genes detected, which you can also provide as a `cellQ` column on the `metadata`.
 
 
 
