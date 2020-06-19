@@ -31,24 +31,24 @@ R<-DIALOGUE.run(rA = rA,main = "IBD",k = 2,results.dir = "DIALOGUE.results/")
 ```
 
 The output will include the `MCPs`
-
-
-The `scores` of each MCP in each cell type 
 ```R
-summary(R$scores)
-            Length Class      Mode
-TA1         9      data.frame list
-TA2         9      data.frame list
-Macrophages 9      data.frame list
-CD8         9      data.frame list
-CD4         9      data.frame list
-
-head(R$scores$TA1)
-                               C1        C2         C3         C4         C5 samples                  cells         clin cell.types
-N7.EpiA.AAACATACACACTG -1.1288913 3.2947767  0.2124507  0.4765293 -1.4574177 N7_EpiA N7.EpiA.AAACATACACACTG Non-inflamed        TA1
-N7.EpiA.AAACCGTGCATCAG -0.1295127 0.4371834 -0.8801359  0.3117643 -4.2544408 N7_EpiA N7.EpiA.AAACCGTGCATCAG Non-inflamed        TA1
-N7.EpiA.AAATCAACATCACG  0.5814078 0.8341126 -3.3536474 -0.2204177 -0.2991987 N7_EpiA N7.EpiA.AAATCAACATCACG Non-inflamed        TA1
-N7.EpiA.AACACTCTGCAGTT -1.1391075 2.2052046 -2.3965736 -0.7867144 -0.8388350 N7_EpiA N7.EpiA.AACACTCTGCAGTT Non-inflamed        TA1
-N7.EpiA.AACTCGGATGAGGG  1.8352301 1.8820815 -3.0104458 -0.8588318 -1.6670377 N7_EpiA N7.EpiA.AACTCGGATGAGGG Non-inflamed        TA1
-N7.EpiA.AAGGTGCTGTTTGG -2.0550829 1.5275690 -2.6675841 -1.1840525 -5.6798697 N7_EpiA N7.EpiA.AAGGTGCTGTTTGG Non-inflamed        TA1
+> summary(R$MCPs)
+     Length Class  Mode
+MCP1 10     -none- list
+MCP2 10     -none- list
+MCP3 10     -none- list
+MCP4 10     -none- list
+MCP5 10     -none- list
+> summary(R$MCPs$MCP1)
+                 Length Class  Mode     
+TA1.down         90     -none- character
+TA1.up           87     -none- character
+TA2.down         99     -none- character
+TA2.up           98     -none- character
+Macrophages.down 85     -none- character
+Macrophages.up   39     -none- character
+CD8.down         81     -none- character
+CD8.up           89     -none- character
+CD4.down         90     -none- character
+CD4.up           76     -none- character
 ``
