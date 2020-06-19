@@ -1,6 +1,6 @@
-As input DIALOGUE gets single-cell transcriptomes (`tpm (m x n)`, below) of different cell types.
+As input DIALOGUE gets single-cell transcriptomes of different cell types (see `tpm (m x n)`, below).
 
-Because the number of samples is usually much smaller than the number of genes in the data, it is recommended to also provide a more compact representation of the gene expression (`X (k1 x n)`, below). These can be the first Principle Components (PCs) based on the PCA of each cell type.
+It is usually recommended to also provide a more compact representation of the gene expression (`X (k1 x n)`, below); for example, the first Principle Components (PCs) based on the PCA of each cell type.
 
 The input is provided as `cell.type` objects, each representing a specific cell type or subtype. You can generate these objects with
 
@@ -14,9 +14,9 @@ Where `name` is the cell type name (e.g., "macrophage", "DC", etc.);
 
 `samples (n x 1)` is the sample identity of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPs);
 
-`X (k1 x n)` features matrix that will be used as the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`, and preform the initial dimensionality reduction when using only cells of specific type or subtype.
+`X (k<sub>1</sub> x n)` the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`, and perform the initial dimensionality reduction when using only cells of a specific type or subtype to capture the variation within that specific subset.
 
-`metadata (n x k2)` includes any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former (see `conf` below) and examine the association of the resulting MCPs with the latter. It will always control for technical variability using the scaled log-transformed number of reads/genes detected, which you can also provide as a `cellQ` column on the `metadata`.
+`metadata (n x k<sub>2</sub>)` includes any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former (see `conf` below) and examine the association of the resulting MCPs with the latter. It will always control for technical variability using the scaled log-transformed number of reads/genes detected, which you can also provide as a `cellQ` column on the `metadata`.
 
 
 
