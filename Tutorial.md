@@ -38,7 +38,7 @@ DIALOGUE will identify sets of co-regulated genes across the different cell type
 
 The output `R` includes:
 
-`sig` - the multicellular programs (MCPs), given as a list of signatures;
+`MCPs` - the multicellular programs (MCPs), given as a list of gene sets;
 
 `scores` - the MCPs' scores in each cell;
 
