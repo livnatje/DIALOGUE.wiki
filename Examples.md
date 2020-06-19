@@ -28,3 +28,17 @@ rA<-readRDS(system.file("extdata", "IBD.data.rds", package = "DIALOGUE"))
 # Find MCPs
 R<-DIALOGUE.run(rA = rA,main = "IBD",k = 2,results.dir = "DIALOGUE.results/")
 ```
+
+The output will include the gene sets in each of the MCPs
+
+The `scores` of each MCP in each cell type 
+```
+head(R$scores$Malignant)
+                 C1        C2 samples     cells cell.type
+SS2P2_F01 4.6534059 2.1940889     SS2 SS2P2_F01 Malignant
+SS2P2_E06 3.8361958 0.2014033     SS2 SS2P2_E06 Malignant
+SS2P2_A01 2.8171032 0.9772161     SS2 SS2P2_A01 Malignant
+SS2P2_H07 3.0262561 1.1795224     SS2 SS2P2_H07 Malignant
+SS2P2_B05 3.2764217 0.6112553     SS2 SS2P2_B05 Malignant
+SS2P2_B09 0.9529938 1.9198622     SS2 SS2P2_B09 Malignant
+``
