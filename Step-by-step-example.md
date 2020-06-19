@@ -18,8 +18,6 @@ Where `name` is the cell type name (e.g., "macrophage", "DC", etc.);
 
 `metadata (n x k<sub>2</sub>)` includes any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former (see `conf` below) and examine the association of the resulting MCPs with the latter. It will always control for technical variability using the scaled log-transformed number of reads/genes detected, which you can also provide as a `cellQ` column on the `metadata`.
 
-
-
 See `?DIALOGUE::make.cell.type` for more information.
 
 Generate a list of the `cell.type` objects you want to include in the analysis (see this as an example). Decide how many MCPs you want to identify (k), and call:
@@ -48,10 +46,14 @@ The output `R` includes:
 
 `pref` - the correlation (R) and association (mixed-effects p-value) between the cell-type-specific components of each MCP.
 
-DIALOGUE will visualize the association between the MCP components, as shown here for the ulcerative colitis MCP we identified
+# Visualization 
+
+In the `results.dir` we can also find plots showing the expression of each MCP across the different cell types
 
 <img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/UCprogram.png" width=400 />
 
-And show the MCPs' composition
+and the MCP composition 
+
+as shown here for the ulcerative colitis MCP we identified with DIALOGUE (Jerby-Arnon and Regev, bioRxiv 2020).
 
 
