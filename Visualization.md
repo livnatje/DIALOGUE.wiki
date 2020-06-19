@@ -12,5 +12,7 @@ In this plot, we can see the cell-type-specific and overlap between the differen
 
 To show the association with a specific feature or phenotype of interest DIALOGUE will also show the MCP expression when stratifying the cells to the relevant groups.
 
+<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/Screen%20Shot%202020-06-19%20at%201.23.32%20PM.png"  width=300 />
+
 
 
