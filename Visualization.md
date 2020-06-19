@@ -11,7 +11,7 @@ The plot below shows the number of genes in the cell-type-specific and overlap b
 
 Lastly, to show the association with a specific feature or phenotype of interest DIALOGUE will plot the MCP expression when stratifying the cells to the relevant groups:
 
-<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/Screen%20Shot%202020-06-19%20at%201.23.32%20PM.png"  width=400 />
+<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/Screen%20Shot%202020-06-19%20at%201.23.32%20PM.png"  width=600 />
 
 
 
