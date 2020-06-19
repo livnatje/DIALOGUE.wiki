@@ -1,4 +1,4 @@
-In the `results.dir` we can also find plots showing the expression of each MCP across the different cell types
+In the `results.dir` you can find plots showing the expression of each MCP across the different cell types
 
 <img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/UCprogram.png" width=400 />
 
