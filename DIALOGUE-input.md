@@ -1,4 +1,6 @@
-As input DIALOGUE gets single-cell transcriptomes of different cell types. Because the number of samples is usually much smaller than the number of genes in the data, it is usually recommended to also provide a more compact representation of the gene expression, for example, the first Principle Components (PCs) based on the PCA of each cell type.
+As input DIALOGUE gets single-cell transcriptomes of different cell types.
+
+Because the number of samples is usually much smaller than the number of genes in the data, it is usually recommended to also provide a more compact representation of the gene expression, for example, the first Principle Components (PCs) based on the PCA of each cell type.
 
 The input is provided as `cell.type` objects, each representing a specific cell type or subtype. You can generate these objects with
 
@@ -9,11 +11,13 @@ make.cell.type(name = "Cell.type.name",tpm,samples,cellQ,X,conf)
 *Input*
 `name` cell type name (e.g., "macrophage", "DC", etc.)
 
-`tpm (m x n)` gene expression or any type of single-cell profiling (mxn)
+`tpm (m x n)` gene expression or any type of single-cell profiling
 
 `samples (n x r)` the sample identity of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPs)
 
 `cellQ (n x 1)` cell quality measures as the number of reads/genes detected, as well as additional covariates 
+
+`metadata` any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former and examine the association of the resulting MCPs with the latter.
 
 `X (k1 x n)` features matrix that will be used as the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`.
 
