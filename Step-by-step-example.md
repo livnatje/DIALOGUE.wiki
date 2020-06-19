@@ -1,23 +1,22 @@
-As input DIALOGUE gets single-cell transcriptomes of different cell types.
+As input DIALOGUE gets single-cell transcriptomes (`tpm (m x n)`, below) of different cell types.
 
-Because the number of samples is usually much smaller than the number of genes in the data, it is usually recommended to also provide a more compact representation of the gene expression, for example, the first Principle Components (PCs) based on the PCA of each cell type.
+Because the number of samples is usually much smaller than the number of genes in the data, it is recommended to also provide a more compact representation of the gene expression (`X (k1 x n)`, below), for example, the first Principle Components (PCs) based on the PCA of each cell type.
 
 The input is provided as `cell.type` objects, each representing a specific cell type or subtype. You can generate these objects with
 
 ```
-make.cell.type(name = "Cell.type.name",tpm,samples,cellQ,X,conf)
+make.cell.type(name = "Cell.type.name",tpm,samples,X,metadata)
 ```
 
-*Input*
-`name` cell type name (e.g., "macrophage", "DC", etc.)
+Where `name` is the cell type name (e.g., "macrophage", "DC", etc.);
 
-`tpm (m x n)` gene expression or any type of single-cell profiling
+`tpm (m x n)` is the single-cell gene expression; `samples (n x r)` is the sample identity of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPs);
 
-`samples (n x r)` the sample identity of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPs)
+`X (k1 x n)` features matrix that will be used as the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`;
 
-`metadata` any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former and examine the association of the resulting MCPs with the latter. It will always include some cell quality measures (e.g., log-transformed number of reads/genes detected) 
+`metadata (n x k2)` includes any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former and examine the association of the resulting MCPs with the latter. It will always control for technical variability using the log-transformed number of reads/genes detected, which you can also provide as a `cellQ` column on the metadata.
 
-`X (k1 x n)` features matrix that will be used as the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`.
+
 
 See `?DIALOGUE::make.cell.type` for more information.
 
