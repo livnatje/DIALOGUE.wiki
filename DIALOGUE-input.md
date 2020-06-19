@@ -15,9 +15,7 @@ make.cell.type(name = "Cell.type.name",tpm,samples,cellQ,X,conf)
 
 `samples (n x r)` the sample identity of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPs)
 
-`cellQ (n x 1)` cell quality measures as the number of reads/genes detected, as well as additional covariates 
-
-`metadata` any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former and examine the association of the resulting MCPs with the latter.
+`metadata` any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former and examine the association of the resulting MCPs with the latter. It will always include some cell quality measures (e.g., log-transformed number of reads/genes detected) 
 
 `X (k1 x n)` features matrix that will be used as the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`.
 
@@ -26,10 +24,12 @@ See `?DIALOGUE::make.cell.type` for more information.
 Generate a list of the `cell.type` objects you want to include in the analysis (see this as an example). Decide how many MCPs you want to identify (k), and call:
 
 ```
-R<-DIALOGUE.run(rA = rA,main = "My.data",k = 3,results.dir = "DIALOGUE.results/")
+R<-DIALOGUE.run(rA = rA,main = "My.data",k = 3,results.dir = "DIALOGUE.results/", conf = c("gender","sample.quality"))
 ```
 
 `k` specifies the number of multicellular programs (MCPs) that will be identified, but DIALOGUE will always find the same MCPs or a subset of them, no matter which k is used.
+
+If there are any potential confounders that you want DIALOGUE to account for, specify them with `conf`. By default it will just use the cellQ 
 
 See ```?DIALOGUE::DIALOGUE.run``` for more information.
 
