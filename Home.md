@@ -11,11 +11,13 @@ DIALOGUE is a dimensionality reduction method that uses cross-cell-type associat
 
 # **Quick start**
 
-To install you can either use ```devtools::install_github("DIALOGUE",your_user_name)``` or just download tha package and use ```devtools::install("DIALOGUE")```
+To install DIALOGUE you can either use ```devtools::install_github("DIALOGUE",your_user_name)``` or just download the [package](https://singlecell.broadinstitute.org/single_cell/study/SCP958/dialogue#study-download) and use ```devtools::install("DIALOGUE")```
 
-Here you can find simple step-by-step examples on [**existing data**](https://github.com/livnatje/DIALOGUE/wiki/Example) and [**new data**](https://github.com/livnatje/DIALOGUE/wiki/Find-Multicellular-Programs-in-Your-Data!).
+Here you can find a simple [step-by-step example](https://github.com/livnatje/DIALOGUE/wiki/Step-by-step-example).
 
-In a nutshell, the **input** will include the single-cell transcriptomes of different cell types, usually together with some more compact representation (e.g., PCs). The **output** will be multicellular programs (MCPs) of co-regulated genes across the different cell types. Each MCP consists of cell-type-specific gene subsets. For more specific cell-cell "interactions" you can run the pairwise version, using the data of two cell types of interest as input. DIALOGUE can also identify MCPs that span more multiple cell types (see **_Jerby-Arnon and Regev BioRxiv 2020_** for examples on 5 and 6 cell types). 
+All you need for the **input** is the single-cell transcriptomes of different cell types, usually together with some more compact representation (e.g., PCs). The **output** will be multicellular programs (MCPs) of co-regulated genes across the different cell types. Each MCP consists of cell-type-specific gene subsets.
+
+For specific cell-cell "interactions" you can run the pairwise version, using the data of two cell types of interest as input. DIALOGUE can also identify MCPs that span multiple cell types (see **_Jerby-Arnon and Regev BioRxiv 2020_** for examples on 5 and 6 cell types). 
 
 # Citation
 
