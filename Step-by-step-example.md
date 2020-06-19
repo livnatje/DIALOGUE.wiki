@@ -46,14 +46,3 @@ The output `R` includes:
 
 `pref` - the correlation (R) and association (mixed-effects p-value) between the cell-type-specific components of each MCP.
 
-# Visualization 
-
-In the `results.dir` we can also find plots showing the expression of each MCP across the different cell types
-
-<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/UCprogram.png" width=400 />
-
-and the MCP composition 
-
-as shown here for the ulcerative colitis MCP we identified with DIALOGUE (Jerby-Arnon and Regev, bioRxiv 2020).
-
-
