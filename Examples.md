@@ -33,12 +33,20 @@ The output will include the gene sets in each of the MCPs
 
 The `scores` of each MCP in each cell type 
 ```
-head(R$scores$Malignant)
-                 C1        C2 samples     cells cell.type
-SS2P2_F01 4.6534059 2.1940889     SS2 SS2P2_F01 Malignant
-SS2P2_E06 3.8361958 0.2014033     SS2 SS2P2_E06 Malignant
-SS2P2_A01 2.8171032 0.9772161     SS2 SS2P2_A01 Malignant
-SS2P2_H07 3.0262561 1.1795224     SS2 SS2P2_H07 Malignant
-SS2P2_B05 3.2764217 0.6112553     SS2 SS2P2_B05 Malignant
-SS2P2_B09 0.9529938 1.9198622     SS2 SS2P2_B09 Malignant
+summary(R$scores)
+            Length Class      Mode
+TA1         9      data.frame list
+TA2         9      data.frame list
+Macrophages 9      data.frame list
+CD8         9      data.frame list
+CD4         9      data.frame list
+
+head(R$scores$TA1)
+                               C1        C2         C3         C4         C5 samples                  cells         clin cell.types
+N7.EpiA.AAACATACACACTG -1.1288913 3.2947767  0.2124507  0.4765293 -1.4574177 N7_EpiA N7.EpiA.AAACATACACACTG Non-inflamed        TA1
+N7.EpiA.AAACCGTGCATCAG -0.1295127 0.4371834 -0.8801359  0.3117643 -4.2544408 N7_EpiA N7.EpiA.AAACCGTGCATCAG Non-inflamed        TA1
+N7.EpiA.AAATCAACATCACG  0.5814078 0.8341126 -3.3536474 -0.2204177 -0.2991987 N7_EpiA N7.EpiA.AAATCAACATCACG Non-inflamed        TA1
+N7.EpiA.AACACTCTGCAGTT -1.1391075 2.2052046 -2.3965736 -0.7867144 -0.8388350 N7_EpiA N7.EpiA.AACACTCTGCAGTT Non-inflamed        TA1
+N7.EpiA.AACTCGGATGAGGG  1.8352301 1.8820815 -3.0104458 -0.8588318 -1.6670377 N7_EpiA N7.EpiA.AACTCGGATGAGGG Non-inflamed        TA1
+N7.EpiA.AAGGTGCTGTTTGG -2.0550829 1.5275690 -2.6675841 -1.1840525 -5.6798697 N7_EpiA N7.EpiA.AAGGTGCTGTTTGG Non-inflamed        TA1
 ``
