@@ -20,7 +20,7 @@ Find multicellular programs:
 R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "DIALOGUE.results/")
 ```
 
-You can also reproduce the colon/IBD MCPs reported in our paper using the following code 
+You can also reproduce the colon MCPs reported in our paper using the following code 
 ```
 # Download the data
 rA<-readRDS(system.file("extdata", "IBD.data.rds", package = "DIALOGUE"))
