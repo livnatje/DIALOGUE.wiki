@@ -20,7 +20,7 @@ where `name` is the cell type name (e.g., "macrophage", "DC", etc.);
 
 See `?DIALOGUE::make.cell.type` for more information.
 
-Generate a list of the `cell.type` objects you want to include in the analysis (see this as an example). Decide how many MCPs you want to identify (`k`), and call:
+Generate a list of the `cell.type` objects you want to include in the analysis ([see example](https://github.com/livnatje/DIALOGUE/wiki/Examples)). Decide how many MCPs you want to identify (`k`), and call:
 
 ```R
 R<-DIALOGUE.run(rA = rA,main = "My.data",k = 3,results.dir = "DIALOGUE.results/", conf = c("gender","sample.quality"))
