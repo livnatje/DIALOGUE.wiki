@@ -1,6 +1,6 @@
-As input DIALOGUE gets single-cell transcriptomes of different cell types (see `tpm (m x n)`, below).
+As input DIALOGUE gets single-cell transcriptomes of different cell types (see `tpm`, below).
 
-It is usually recommended to also provide a more compact representation of the gene expression (`X (k1 x n)`, below); for example, the first Principle Components (PCs) based on the PCA of each cell type.
+It is usually recommended to also provide a more compact representation of the gene expression (`X` below); for example, the first Principle Components (PCs) based on the PCA of each cell type.
 
 The input is provided as `cell.type` objects, each representing a specific cell type or subtype. You can generate these objects with
 
@@ -8,15 +8,15 @@ The input is provided as `cell.type` objects, each representing a specific cell 
 make.cell.type(name = "Cell.type.name",tpm,samples,X,metadata)
 ```
 
-Where `name` is the cell type name (e.g., "macrophage", "DC", etc.);
+where `name` is the cell type name (e.g., "macrophage", "DC", etc.);
 
-`tpm (m x n)` is the single-cell gene expression;
+`tpm` (m x n) is the single-cell gene expression;
 
-`samples (n x 1)` is the sample identity of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPs);
+`samples` (n x 1) is the sample identity of each cell; if the data has spatial coordinates then niches within the tissue can be defined as different samples, giving more statistical power to identify multicellular programs (MCPs);
 
-`X (k<sub>1</sub> x n)` the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`, and perform the initial dimensionality reduction when using only cells of a specific type or subtype to capture the variation within that specific subset.
+`X` (k<sub>1</sub> x n) the "original feature space"; these can be PCs, NMF components, the gene expression matrix, or any other representation. It is recommended to use a representation with `k1 << n`, and perform the initial dimensionality reduction when using only cells of a specific type or subtype to capture the variation within that specific subset.
 
-`metadata (n x k<sub>2</sub>)` includes any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former (see `conf` below) and examine the association of the resulting MCPs with the latter. It will always control for technical variability using the scaled log-transformed number of reads/genes detected, which you can also provide as a `cellQ` column on the `metadata`.
+`metadata` (n x k<sub>2</sub>) includes any other features of the cells that you might want to include as potential confounders or as biologically meaningful properties. DIALOGUE can then control for the former (see `conf` below) and examine the association of the resulting MCPs with the latter. It will always control for technical variability using the scaled log-transformed number of reads/genes detected, which you can also provide as a `cellQ` column on the `metadata`.
 
 See `?DIALOGUE::make.cell.type` for more information.
 
