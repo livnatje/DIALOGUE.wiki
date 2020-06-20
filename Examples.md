@@ -1,7 +1,7 @@
 To run a toy example, download the data from
 [Single Cell Portal](https://singlecell.broadinstitute.org/single_cell/study/SCP958/dialogue#study-download)
 
-After downloading and uncompressing the package to the DIALOGUE directory
+After downloading and uncompressing the package to the DIALOGUE directory get the cell.type objects
 
 ```R
 rA<-readRDS(system.file("extdata", "toy.example.rds", package = "DIALOGUE"))
@@ -16,7 +16,7 @@ B 1      cell.type S4
 C 1      cell.type S4  
 ```
 
-Find multicellular programs:
+Find multicellular programs (MCPs):
 ```R
 R<-DIALOGUE.run(rA = rA,main = "toy.example",k = 2,results.dir = "DIALOGUE.results/")
 ```
@@ -54,3 +54,8 @@ Macrophages.down 85     -none- character
 CD8.down         81     -none- character
 CD4.down         90     -none- character
 ``
+MCP scores across the cell types
+
+```R
+
+```
