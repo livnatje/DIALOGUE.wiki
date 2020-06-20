@@ -20,15 +20,15 @@ where `name` is the cell type name (e.g., "macrophage", "DC", etc.);
 
 See `?DIALOGUE::make.cell.type` for more information.
 
-Generate a list of the `cell.type` objects you want to include in the analysis (see this as an example). Decide how many MCPs you want to identify (k), and call:
+Generate a list of the `cell.type` objects you want to include in the analysis (see this as an example). Decide how many MCPs you want to identify (`k`), and call:
 
 ```R
 R<-DIALOGUE.run(rA = rA,main = "My.data",k = 3,results.dir = "DIALOGUE.results/", conf = c("gender","sample.quality"))
 ```
 
-`k` specifies the number of multicellular programs (MCPs) that will be identified, but DIALOGUE will always find the same MCPs or a subset of them, no matter which k is used.
+`k` specifies the number of MCPs that will be identified, but DIALOGUE will always find the same MCPs or a subset of them, no matter which k is used.
 
-If there are any potential confounders that you want DIALOGUE to account for, specify them with `conf`. By default it will just use the cellQ 
+If there are any potential confounders that you want DIALOGUE to account for, specify them with `conf`. By default, it will just use the "cellQ" column.
 
 See ```?DIALOGUE::DIALOGUE.run``` for more information.
 
@@ -38,7 +38,7 @@ DIALOGUE will identify sets of co-regulated genes across the different cell type
 
 The output `R` includes:
 
-`MCPs` - the multicellular programs (MCPs), given as a list of gene sets;
+`MCPs` - the MCPs given as a list of gene sets;
 
 `scores` - the MCPs' scores in each cell;
 
