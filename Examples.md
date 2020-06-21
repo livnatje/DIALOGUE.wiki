@@ -38,7 +38,8 @@ C.up   100    -none- character
 A.down  96    -none- character
 B.down  60    -none- character
 C.down  99    -none- character
-``
+```
+
 MCP scores across the cell types
 
 ```R
