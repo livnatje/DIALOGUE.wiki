@@ -52,4 +52,4 @@ N7.EpiA.ATGAAACTATGACC  0.6544481 -0.7515894 N7_EpiA N7.EpiA.ATGAAACTATGACC     
 N7.EpiA.CAAGAAGAGCGAAG -2.6945369  1.9126081 N7_EpiA N7.EpiA.CAAGAAGAGCGAAG         A 0.04633446 Female      Epi    Non-inflamed      TRUE
 N7.EpiA.CAGGTTGACCATGA  2.7037395 -2.8345931 N7_EpiA N7.EpiA.CAGGTTGACCATGA         A 0.04033970 Female      Epi    Non-inflamed      TRUE
 ```
-A file with the plots will be at "~/Desktop/DIALOGUE.results/test.pdf" and the results will be saved to "~/Desktop/DIALOGUE.results/DIALOGUE_test.rds".
+A file with the plots will be at `"~/Desktop/DIALOGUE.results/test.pdf"` and the results will be saved to `"~/Desktop/DIALOGUE.results/DIALOGUE_test.rds"`.
