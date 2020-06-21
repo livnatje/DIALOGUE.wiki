@@ -4,7 +4,7 @@ To run a toy example, download the data from
 After downloading and uncompressing the package to the DIALOGUE directory get the cell.type objects
 
 ```R
-rA<-readRDS(system.file("extdata", "toy.example.rds", package = "DIALOGUE"))
+rA<-readRDS(system.file("extdata", "test.example.rds", package = "DIALOGUE"))
 ```
 
 `rA` is a list of three cell types, denoted as A, B, and C.
