@@ -53,7 +53,7 @@ N7.EpiA.CAAGAAGAGCGAAG -2.6945369  1.9126081 N7_EpiA N7.EpiA.CAAGAAGAGCGAAG     
 N7.EpiA.CAGGTTGACCATGA  2.7037395 -2.8345931 N7_EpiA N7.EpiA.CAGGTTGACCATGA         A 0.04033970 Female      Epi    Non-inflamed      TRUE
 ```
 
-The association with the phenotype (-log<sub>10</sub>(p-value) for each cell type and the entire dataset)
+The MCPs' association with a specific phenotype of interest, given as `pheno` in `DIALOGUE.run`. The magnitude of the value is  -log<sub>10</sub>(p-value) and its sign denotes whether the association is positive or negative.
 
 ```R
 > print(round(R$pheno,3))
