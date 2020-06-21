@@ -43,7 +43,7 @@ C.down  99    -none- character
 MCP scores across the cell types
 
 ```R
-> head(R$scores$TA2)
+> head(R$scores$A)
                              MCP1       MCP2 samples                  cells cell.type      cellQ gender location clinical.status pathology
 N7.EpiA.AGCTGTGAGTAAGA -0.3015941  2.2858550 N7_EpiA N7.EpiA.AGCTGTGAGTAAGA         A 0.04920694 Female      Epi    Non-inflamed      TRUE
 N7.EpiA.AGTCTACTTCTCTA  0.1621246  0.8886713 N7_EpiA N7.EpiA.AGTCTACTTCTCTA         A 0.24291245 Female      Epi    Non-inflamed      TRUE
@@ -52,3 +52,4 @@ N7.EpiA.ATGAAACTATGACC  0.6544481 -0.7515894 N7_EpiA N7.EpiA.ATGAAACTATGACC     
 N7.EpiA.CAAGAAGAGCGAAG -2.6945369  1.9126081 N7_EpiA N7.EpiA.CAAGAAGAGCGAAG         A 0.04633446 Female      Epi    Non-inflamed      TRUE
 N7.EpiA.CAGGTTGACCATGA  2.7037395 -2.8345931 N7_EpiA N7.EpiA.CAGGTTGACCATGA         A 0.04033970 Female      Epi    Non-inflamed      TRUE
 ```
+A file with the plots will be at "~/Desktop/DIALOGUE.results/test.pdf" and the results will be saved to "~/Desktop/DIALOGUE.results/DIALOGUE_test.rds".
