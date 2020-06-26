@@ -6,4 +6,4 @@
 
 ### [Visualization](https://github.com/livnatje/DIALOGUE/wiki/Visualization)
 
-### [Examples](https://github.com/livnatje/DIALOGUE/wiki/Examples)
+### [Example](https://github.com/livnatje/DIALOGUE/wiki/Example)
