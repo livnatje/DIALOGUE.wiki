@@ -50,7 +50,7 @@ MCP scores across the cell types
 
 ```R
 hist(R$scores$A$MCP1,100,xlab = "MCP1 (cell type A)",main = "MCP1")
-
+![MCP1-01](https://github.com/livnatje/DIALOGUE/blob/master/Images/MCP1-01.png)
 ```
 
 The MCPs' association with a specific phenotype of interest, given as `phenoZ` in `DIALOGUE.run`. The magnitude of the value is  -log<sub>10</sub>(p-value) and its sign denotes whether the association is positive or negative.
