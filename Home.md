@@ -13,7 +13,7 @@ DIALOGUE is a dimensionality reduction method that uses cross-cell-type associat
 
 To install DIALOGUE you can either use ```devtools::install_github("DIALOGUE",your_user_name)``` or just download the [package](https://singlecell.broadinstitute.org/single_cell/study/SCP958/dialogue#study-download) and use ```devtools::install("DIALOGUE")```
 
-Here you can find a simple [step-by-step example](https://github.com/livnatje/DIALOGUE/wiki/Step-by-step-example).
+See the [tutorial](https://github.com/livnatje/DIALOGUE/wiki/Tutorial) for more details.
 
 All you need for the **input** is the single-cell transcriptomes of different cell types, usually together with some more compact representation (e.g., PCs). The **output** will be multicellular programs (MCPs) of co-regulated genes across the different cell types. Each MCP consists of cell-type-specific gene subsets.
 
