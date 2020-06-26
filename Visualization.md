@@ -1,4 +1,4 @@
-In the `results.dir` you can find plots showing MCPs expression, composition, and phenotype-specific distributions as shown here for the ulcerative colitis MCP we identified (Jerby-Arnon and Regev, bioRxiv 2020).
+In the `results.dir` you can find plots showing the MCPs' expression, composition, and phenotype-specific distributions as shown here for the ulcerative colitis MCP we identified (Jerby-Arnon and Regev, bioRxiv 2020).
 
 In the plot below each dot corresponds to a sample, showing the expression level of one MCP component as a function of another MCP component, together with the Pearson correlation coefficient:
 
