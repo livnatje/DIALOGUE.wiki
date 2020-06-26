@@ -49,21 +49,8 @@ C.down 98     -none- character
 MCP scores across the cell types
 
 ```R
-> head(R$scores$A)
-                            MCP1       MCP2 samples                  cells cell.type      cellQ gender location clinical.status
-N7.EpiA.ATCTGACTGTCTGA -4.220641 -2.0211509 N7_EpiA N7.EpiA.ATCTGACTGTCTGA         A 0.06331960 Female      Epi    Non-inflamed
-N7.EpiA.CATGGCCTTGTTTC -3.455670 -1.2304621 N7_EpiA N7.EpiA.CATGGCCTTGTTTC         A 0.07680779 Female      Epi    Non-inflamed
-N7.EpiA.CGAGGAGACGAGTT -1.507673  1.3544239 N7_EpiA N7.EpiA.CGAGGAGACGAGTT         A 0.12576496 Female      Epi    Non-inflamed
-N7.EpiA.CGGACTCTTGCCTC -1.128089  1.6536854 N7_EpiA N7.EpiA.CGGACTCTTGCCTC         A 0.21481204 Female      Epi    Non-inflamed
-N7.EpiA.CGTCCATGGGTTCA -2.143585 -0.1679126 N7_EpiA N7.EpiA.CGTCCATGGGTTCA         A 0.10041214 Female      Epi    Non-inflamed
-N7.EpiA.GAGCTCCTACCACA -3.173330  3.0760196 N7_EpiA N7.EpiA.GAGCTCCTACCACA         A 0.15486449 Female      Epi    Non-inflamed
-                       cell.subtypes pathology
-N7.EpiA.ATCTGACTGTCTGA           TA2      TRUE
-N7.EpiA.CATGGCCTTGTTTC           TA2      TRUE
-N7.EpiA.CGAGGAGACGAGTT           TA2      TRUE
-N7.EpiA.CGGACTCTTGCCTC           TA2      TRUE
-N7.EpiA.CGTCCATGGGTTCA           TA2      TRUE
-N7.EpiA.GAGCTCCTACCACA           TA2      TRUE
+hist(R$scores$A$MCP1,100,xlab = "MCP1 (cell type A)",main = "MCP1")
+
 ```
 
 The MCPs' association with a specific phenotype of interest, given as `pheno` in `DIALOGUE.run`. The magnitude of the value is  -log<sub>10</sub>(p-value) and its sign denotes whether the association is positive or negative.
