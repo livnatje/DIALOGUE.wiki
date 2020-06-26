@@ -53,7 +53,7 @@ hist(R$scores$A$MCP1,100,xlab = "MCP1 (cell type A)",main = "MCP1")
 
 ```
 
-The MCPs' association with a specific phenotype of interest, given as `pheno` in `DIALOGUE.run`. The magnitude of the value is  -log<sub>10</sub>(p-value) and its sign denotes whether the association is positive or negative.
+The MCPs' association with a specific phenotype of interest, given as `phenoZ` in `DIALOGUE.run`. The magnitude of the value is  -log<sub>10</sub>(p-value) and its sign denotes whether the association is positive or negative.
 
 ```R
 > R$phenoZ
