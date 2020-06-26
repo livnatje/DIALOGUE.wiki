@@ -10,7 +10,7 @@ The plot below shows the number of genes in the cell-type-specific and overlap b
 
 In case there is a specific feature or phenotype of interest DIALOGUE will plot the MCP expression when stratifying the cells according to that classification:
 
-<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/UC_violin.png"  width=600 />
+<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/UC_violins.png"  width=600 />
 
 here, for example, we can see that the MCP identified in colon samples is higher in the disease state (UC).
 
