@@ -11,7 +11,7 @@ DIALOGUE is a dimensionality reduction method that uses cross-cell-type associat
 
 # **Quick start**
 
-To install DIALOGUE you can either use ```devtools::install_github("DIALOGUE",your_user_name)``` or just download the [package](https://singlecell.broadinstitute.org/single_cell/study/SCP958/dialogue#study-download) and use ```devtools::install("DIALOGUE")```
+To install DIALOGUE you can either use [```devtools::install_github("DIALOGUE",username)```](https://www.rdocumentation.org/packages/devtools/versions/1.13.6/topics/install_github) or just download as an R package and use ```devtools::install("DIALOGUE")```
 
 See the [tutorial](https://github.com/livnatje/DIALOGUE/wiki/Tutorial) for more details.
 
