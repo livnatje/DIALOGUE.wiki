@@ -23,25 +23,23 @@ See `?DIALOGUE::make.cell.type` for more information.
 To run DIALOGUE, generate `rA` a list of the `cell.type` objects you want to include in the analysis ([see example](https://github.com/livnatje/DIALOGUE/wiki/Example)), decide how many MCPs you want to identify (`k`), and call:
 
 ```R
-R<-DIALOGUE.run(rA = rA,# list of cell.type objects
+R<-DIALOGUE.run(rA = rA, # list of cell.type objects
                 main = "My.data",
-                k = 3,# Number of MCPs to identify
+                k = 3, # number of MCPs to identify
                 results.dir = "DIALOGUE.results/", 
-                conf = c("gender","sample.quality","cellQ"),
-pheno = "pathology")
+                conf = c("gender","sample.quality","cellQ"), # any potential confounders DIALOGUE needs to account for; default is "cellQ" 
+                pheno = "pathology") # if there is a specific phenotype of interest, specify it here, and DIALOGUE will test its association with the resulting MCPs
 ```
 
-`k` specifies the number of MCPs that will be identified, but DIALOGUE will always find the same MCPs or a subset of them, no matter which k is used.
+Note that DIALOGUE will always find the same MCPs or a subset of them, no matter which `k` is used.
 
 If there are any potential confounders DIALOGUE needs to account for, specify them with `conf`. By default, it will just use the "cellQ" column.
-
-If there is a specific phenotype of interest, specify it in the `pheno` input, and DIALOGUE will test its association with the resulting MCPs.
 
 See ```?DIALOGUE::DIALOGUE.run``` for more information.
 
 ## Output
 
-DIALOGUE will identify sets of co-regulated genes across the different cell types, which we call multicellular programs (MCPs). Each MCP consists of cell-type-specific gene subsets.
+DIALOGUE will identify sets of co-regulated genes across the different cell types, which we call multicellular programs (MCPs). Each MCP consists of several cell-type-specific gene subsets.
 
 The output `R` includes:
 
