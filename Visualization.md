@@ -4,7 +4,7 @@ In the plot below each dot corresponds to a sample, showing the expression level
 
 <img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/UC_plot.png" width=400 />
 
-The plot below shows the number of genes in the cell-type-specific and overlap between the different cell (sub)type components of each MCP: 
+The plot below shows the number of genes in the cell-type-specific and non-specific components of each MCP: 
 
 <img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/UC_barplot.png" width=400 />
 
