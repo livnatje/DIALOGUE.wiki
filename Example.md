@@ -1,7 +1,4 @@
-To run a toy example, download the data from
-[Single Cell Portal](https://singlecell.broadinstitute.org/single_cell/study/SCP958/dialogue#study-download)
-
-After downloading and uncompressing the package to the DIALOGUE directory get the cell.type objects
+To run a toy example, use the `test.example.rds` data
 
 ```R
 rA<-readRDS(system.file("Data", "test.example.rds", package = "DIALOGUE"))
@@ -63,5 +60,7 @@ B   3.148409  -0.9112712
 C   5.715693  -2.4599937
 All 4.634966  -5.8536281
 ```
+
+In this toy example, MCP2 shows a strong inverse association with the phenotype, particularly in cell type A, while MCP1 shows a positive association with the phenotype across all cell types and particularly in cell type C. 
 
 A file with the plots will be at `"~/Desktop/DIALOGUE.results/test.pdf"` and the results will be saved to `"~/Desktop/DIALOGUE.results/DIALOGUE_test.rds"`.
