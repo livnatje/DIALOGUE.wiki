@@ -20,17 +20,22 @@ where `name` is the cell type name (e.g., "macrophage", "DC", etc.);
 
 See `?DIALOGUE::make.cell.type` for more information.
 
-To run DIALOGUE, generate a list of the `cell.type` objects you want to include in the analysis ([see example](https://github.com/livnatje/DIALOGUE/wiki/Examples)), decide how many MCPs you want to identify (`k`), and call:
+To run DIALOGUE, generate `rA` a list of the `cell.type` objects you want to include in the analysis ([see example](https://github.com/livnatje/DIALOGUE/wiki/Example)), decide how many MCPs you want to identify (`k`), and call:
 
 ```R
-R<-DIALOGUE.run(rA = rA,main = "My.data",k = 3,results.dir = "DIALOGUE.results/", conf = c("gender","sample.quality","cellQ"),pheno = "pathology")
+R<-DIALOGUE.run(rA = rA,# list of cell.type objects
+                main = "My.data",
+                k = 3,# Number of MCPs to identify
+                results.dir = "DIALOGUE.results/", 
+                conf = c("gender","sample.quality","cellQ"),
+pheno = "pathology")
 ```
 
 `k` specifies the number of MCPs that will be identified, but DIALOGUE will always find the same MCPs or a subset of them, no matter which k is used.
 
 If there are any potential confounders DIALOGUE needs to account for, specify them with `conf`. By default, it will just use the "cellQ" column.
 
-If there is a specific phenotype of interest, specify it in the "pheno" input, and DIALOGUE will test its association with the resulting MCPs.
+If there is a specific phenotype of interest, specify it in the `pheno` input, and DIALOGUE will test its association with the resulting MCPs.
 
 See ```?DIALOGUE::DIALOGUE.run``` for more information.
 
