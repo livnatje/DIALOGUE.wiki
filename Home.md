@@ -2,9 +2,9 @@
 
 DIALOGUE is a dimensionality reduction method that uses cross-cell-type associations to identify multicellular programs (MCPs) and map the cell transcriptome as a function of its environment. Given single-cell data, it combines penalized matrix decomposition with multilevel modeling to identify generalizable MCPs and examines their association with specific phenotypes of interest.
 
-<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/DIALOGUE_overview.png" width=900 />
-
 **The new version of DIALOGUE is now available! New features include the unsupervised, data-driven identification of the cell types participating in each program, and permutation tests to identify generalizable MCPs.**
+
+<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/DIALOGUE_overview.png" width=900 />
 
 # **Quick start**
 
