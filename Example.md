@@ -22,51 +22,55 @@ C 1      cell.type S4
 Run DIALOGUE to find multicellular programs (MCPs):
 ```R
 R<-DIALOGUE.run(rA = rA,main = "test",k = 2,results.dir = "~/Desktop/DIALOGUE.results/",
-                plot.flag = T,conf = "cellQ",pheno = "pathology")
+                plot.flag = T,conf = "cellQ",pheno = "pathology",n.genes = 100)
 ```
 
 The output will include the `MCPs`
 
 ```R
 > summary(R)
-           Length Class  Mode     
-name       1      -none- character
-cell.types 3      -none- character
-k          4      -none- numeric  
-gene.pval  3      -none- list     
-pref       3      -none- list     
-scores     3      -none- list     
-MCPs       2      -none- list     
-phenoZ     8      -none- numeric  
+               Length Class  Mode     
+name            1     -none- character
+param          10     -none- list     
+cell.types      3     -none- character
+k               4     -none- numeric  
+MCP.cell.types  2     -none- list     
+gene.pval       3     -none- list     
+pref            3     -none- list     
+scores          3     -none- list     
+MCPs            5     -none- list     
+phenoZ          8     -none- numeric 
 
 # The gene sets in MCP1 and MCP2
 > summary(unlist(R$MCPs,recursive = F))
             Length Class  Mode     
-MCP1.A.up   96     -none- character
-MCP1.B.up   87     -none- character
-MCP1.C.up   98     -none- character
-MCP1.A.down 96     -none- character
-MCP1.B.down 92     -none- character
-MCP1.C.down 98     -none- character
-MCP2.A.up   75     -none- character
-MCP2.B.up   22     -none- character
-MCP2.C.up   99     -none- character
-MCP2.A.down 88     -none- character
-MCP2.B.down 91     -none- character
-MCP2.C.down 99     -none- character
+MCP1.A.up   100    -none- character
+MCP1.B.up    99    -none- character
+MCP1.C.up   100    -none- character
+MCP1.A.down  95    -none- character
+MCP1.B.down  91    -none- character
+MCP1.C.down  94    -none- character
+MCP2.A.up    66    -none- character
+MCP2.B.up    13    -none- character
+MCP2.C.up    58    -none- character
+MCP2.A.down 100    -none- character
+MCP2.B.down  69    -none- character
+MCP2.C.down  97    -none- character
 
 # The genes up-regulated in cell type A in MCP1
-> R$MCPs$MCP1$A.up
- [1] "AGR3"      "APLP2"     "ATP10B"    "ATP1B1"    "ATP8B1"    "B3GALT5"   "B3GNT7"    "C14orf2"   "CAPZA1"    "CD2AP"    
-[11] "CDC42"     "CDH1"      "CERS6"     "CHP1"      "COX7B"     "CTNNB1"    "CTTN"      "DDX17"     "DSG2"      "EDEM3"    
-[21] "EPB41L4B"  "EPPK1"     "EXPH5"     "FABP2"     "FAM120A"   "FRYL"      "GALNT7"    "GNAQ"      "GOLIM4"    "HIGD1A"   
-[31] "HK2"       "HNF4A"     "HNRNPH1"   "INSR"      "IQGAP1"    "ITGA6"     "KTN1"      "LCN2"      "LGR4"      "LINC00657"
-[41] "LPP"       "LRRC16A"   "LSM5"      "MAN2A1"    "MARCKS"    "MDM4"      "MGEA5"     "MGST2"     "MT-ATP6"   "MT-CO2"   
-[51] "MT-CO3"    "MT-ND2"    "MT-ND3"    "MT-ND4L"   "MT-ND5"    "MT-ND6"    "MTRNR2L12" "MTRNR2L13" "MTRNR2L3"  "MTRNR2L8" 
-[61] "N4BP2L2"   "PDCD4"     "PIGR"      "PKP2"      "PPP1CB"    "PPP3CA"    "PRAC1"     "RBM47"     "RPL34"     "RPL37A"   
-[71] "RPL39"     "RPS21"     "RPS29"     "SBF2"      "SEC61G"    "SET"       "SLC12A2"   "SLC26A2"   "SLC38A1"   "SLC4A4"   
-[81] "SPINK1"    "SPINK5"    "SPON1"     "SRSF6"     "SULT1B1"   "TBL1XR1"   "TM9SF3"    "TMEM30B"   "TNRC6B"    "TSPAN8"   
-[91] "TSPYL1"    "UQCRB"     "USMG5"     "WFDC2"     "XIST"      "YWHAZ"    
+> R$MCPs$MCP1$A.down
+ [1] "ACTR2"     "ADD3"      "AGR3"      "ATP10B"    "ATP1B1"    "ATP5I"     "ATP8B1"    "B3GALT5"  
+ [9] "B3GNT7"    "C14orf2"   "C15orf48"  "C8orf59"   "CAMK2D"    "CAMK2N1"   "CANX"      "CAPZA1"   
+[17] "CCDC14"    "CDC42"     "CDH1"      "CERS6"     "CHP1"      "CLTC"      "COX7B"     "COX7C"    
+[25] "CTNNB1"    "CTTN"      "DDAH1"     "DDX17"     "DSG2"      "EPB41L4B"  "FABP2"     "FAM120A"  
+[33] "FRYL"      "GALNT7"    "GNAQ"      "GOLIM4"    "GTF2H5"    "HIGD1A"    "HNRNPH1"   "INSR"     
+[41] "IQGAP1"    "ITGB1"     "LCN2"      "LGR4"      "LINC00657" "LPP"       "MAN2A1"    "MARCKS"   
+[49] "MDM4"      "MGST2"     "MT-ATP6"   "MT-CO2"    "MT-ND3"    "MT-ND4L"   "MTRNR2L3"  "N4BP2L2"  
+[57] "NCKAP1"    "NDUFB1"    "NHSL1"     "NRIP1"     "PARM1"     "PDCD4"     "PIGR"      "PJA2"     
+[65] "PKP2"      "PPP1CB"    "PPP3CA"    "PRAC1"     "PRKACB"    "PTBP3"     "RBM47"     "RPL34"    
+[73] "RPL37"     "RPL39"     "RPS29"     "S100A6"    "SEC61G"    "SLC12A2"   "SLC26A2"   "SLC38A1"  
+[81] "SLC4A4"    "SPINK1"    "SPINK5"    "SPON1"     "SULT1B1"   "TBL1XR1"   "TM9SF3"    "TRA2A"    
+[89] "TSPAN8"    "TSPYL1"    "UHMK1"     "UQCRB"     "USMG5"     "WFDC2"     "XIST" 
 > 
 ```
 
@@ -81,11 +85,11 @@ The MCPs' association with a specific phenotype of interest, given as `phenoZ` i
 
 ```R
 > print(round(R$phenoZ,2))
-    MCP1   MCP2
-A   3.63 -11.92
-B   3.15  -0.91
-C   5.72  -2.46
-All 4.63  -5.85
+    MCP1  MCP2
+A   -3.04  1.39
+B   -3.30  1.07
+C   -4.43 -1.05
+All -3.86  0.86
 ```
 
 In this toy example, MCP2 shows a strong inverse association with the phenotype, particularly in cell type A, while MCP1 shows a positive association with the phenotype across all cell types and particularly in cell type C. 
