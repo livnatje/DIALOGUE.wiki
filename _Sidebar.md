@@ -7,3 +7,5 @@
 ### [Visualization](https://github.com/livnatje/DIALOGUE/wiki/Visualization)
 
 ### [Example](https://github.com/livnatje/DIALOGUE/wiki/Example)
+
+### [Example: Seurat as input](https://github.com/livnatje/DIALOGUE/wiki/Example)
