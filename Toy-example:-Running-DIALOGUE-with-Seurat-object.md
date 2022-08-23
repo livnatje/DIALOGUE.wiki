@@ -38,7 +38,7 @@ Next we will generate cell type specific objects compatible with DIALOGUE and wi
                     k = 3, # number of MCPs to identify
                     results.dir = results.dir,
                     spatial.flag = F,
-                    conf = "cellQ")# any potential confounders DIALOGUE needs to account for; default is "cellQ" 
+                    conf = "cellQ")# any potential confounders DIALOGUE needs to account for
 ```
 
 Because of the way we simulated the data, we can see that the MCPs in this case mark specific cell subtypes, as expected.
