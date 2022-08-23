@@ -8,4 +8,4 @@
 
 ### [Example](https://github.com/livnatje/DIALOGUE/wiki/Example)
 
-### [Example: Seurat as input](https://github.com/livnatje/DIALOGUE/wiki/Example)
+### [Example: Seurat as input](https://github.com/livnatje/DIALOGUE/wiki/Toy-example:-Running-DIALOGUE-with-Seurat-object)
