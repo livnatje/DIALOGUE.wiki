@@ -24,7 +24,9 @@ We also always need to have sample information in the meta.data field. Note that
   obj@meta.data$samples[b3] <- sample(c(paste0("sample",21:25)), size = sum(b3), replace =TRUE)
 ```
 
-Next we will generate cell type specific objects compatible with DIALOGUE and will run DIALOGUE to identify MCPs spanning T cells and meyloid cells.
+Next we will generate cell type specific objects compatible with DIALOGUE and will run DIALOGUE to identify MCPs spanning T cells and meyloid cells. Note that here we will use `DIALOGUE_make.cell.type.seurat` instead of `make.cell.type`.
+
+`DIALOGUE_make.cell.type.seurat` gets as input the Seurat object, subsets it to include only the cell type of interest and prepares it as input for DIALOGUE. 
 
 ```{r}
   r1<- DIALOGUE_make.cell.type.seurat(obj, cell.subtypes = c("Naive CD4 T","Memory CD4 T","CD8 T"), name = "Tcell")
