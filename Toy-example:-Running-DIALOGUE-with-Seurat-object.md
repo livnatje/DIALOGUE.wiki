@@ -15,13 +15,19 @@ Note that we always need to have a cell subtype information in the meta.data fie
 We also always need to have sample information in the meta.data field. Note that this is not real sample information, but is just generated for this example.
 
 ```{r}
-  obj@meta.data$samples <- sample(c(paste0("sample",1:25)), size = ncol(pbmc3k), replace =TRUE)
+  obj<-DIALOGUE_example.initialize(installation.flag = F)
+  obj@meta.data$samples <- sample(c(paste0("sample",1:20)), size = ncol(pbmc3k), replace =TRUE)
+  obj@meta.data$cell.subtypes<-obj@meta.data$seurat_annotations
+  
   b1<-is.element(obj@meta.data$cell.subtypes,c("Naive CD4 T","CD14+ Mono"))
   b2<-is.element(obj@meta.data$cell.subtypes,c("Memory CD4 T","FCGR3A+ Mono"))
   b3<-is.element(obj@meta.data$cell.subtypes,c("CD8 T","DC"))
-  obj@meta.data$samples[b1] <- sample(c(paste0("sample",1:10)), size = sum(b1), replace =TRUE)
-  obj@meta.data$samples[b2] <- sample(c(paste0("sample",11:20)), size = sum(b2), replace =TRUE)
-  obj@meta.data$samples[b3] <- sample(c(paste0("sample",21:25)), size = sum(b3), replace =TRUE)
+  b4<-is.element(obj@meta.data$cell.subtypes,c("NK","B"))
+  obj@meta.data$samples[b1] <- sample(c(paste0("sample",1:5)), size = sum(b1), replace =TRUE)
+  obj@meta.data$samples[b2] <- sample(c(paste0("sample",6:10)), size = sum(b2), replace =TRUE)
+  obj@meta.data$samples[b3] <- sample(c(paste0("sample",11:12)), size = sum(b3), replace =TRUE)
+  obj@meta.data$samples[b4] <- sample(c(paste0("sample",13:14)), size = sum(b4), replace =TRUE)
+  
 ```
 
 Next we will generate cell type specific objects compatible with DIALOGUE and will run DIALOGUE to identify MCPs spanning T cells and meyloid cells. Note that here we will use `DIALOGUE_make.cell.type.seurat` instead of `make.cell.type`.
@@ -29,18 +35,20 @@ Next we will generate cell type specific objects compatible with DIALOGUE and wi
 `DIALOGUE_make.cell.type.seurat` gets as input the Seurat object, subsets it to include only the cell type of interest and prepares it as input for DIALOGUE. 
 
 ```{r}
-  r1<- DIALOGUE_make.cell.type.seurat(obj, cell.subtypes = c("Naive CD4 T","Memory CD4 T","CD8 T"), name = "Tcell")
-  r2<- DIALOGUE_make.cell.type.seurat(obj, cell.subtypes = c("CD14+ Mono","FCGR3A+ Mono","DC"), name = "Myeloid")
   
-  rA<- list(Tcell = r1,Myeloid = r2)
+  r1<- DIALOGUE_make.cell.type.seurat(obj, cell.subtypes = c("Naive CD4 T","Memory CD4 T","CD8 T","NK"), name = "A")
+  r2<- DIALOGUE_make.cell.type.seurat(obj, cell.subtypes = c("CD14+ Mono","FCGR3A+ Mono","DC","B"), name = "B")
   
-  results.dir<-getwd()
+  rA<- list(A = r1,B = r2)
+  
   R <- DIALOGUE.run(rA = rA, # list of cell.type objects
                     main = "ToyExample",
-                    k = 3, # number of MCPs to identify
+                    k = 2, # number of MCPs to identify
                     results.dir = results.dir,
-                    spatial.flag = F,
-                    conf = "cellQ")# any potential confounders DIALOGUE needs to account for
+                    spatial.flag = F, plot.flag = T,
+                    conf = "cellQ")# any potential confounders DIALOGUE needs to account for; default is "cellQ" 
+  
+  
 ```
 
 Because of the way we simulated the data, we can see that the MCPs in this case mark specific cell subtypes, as expected.
@@ -48,14 +56,8 @@ Because of the way we simulated the data, we can see that the MCPs in this case 
 ```{r}
   par(mfrow=c(1,2),oma = c(8, 1, 0, 5),xpd = T)
   # MCP1 marks CD8 T cells and DCs
-  boxplot(R$scores$Tcell$MCP1~R$scores$Tcell$cell.subtypes,xlab = "",ylab = "MCP1",las=2)
-  boxplot(R$scores$Myeloid$MCP1~R$scores$Myeloid$cell.subtypes,xlab = "",ylab = "MCP1",las=2)
-  # MCP2 marks memory CD4 T cells and FCGR3A+ Mono
-  boxplot(-R$scores$Tcell$MCP2~R$scores$Tcell$cell.subtypes,xlab = "",ylab = "MCP2",las=2)
-  boxplot(-R$scores$Myeloid$MCP2~R$scores$Myeloid$cell.subtypes,xlab = "",ylab = "MCP2",las=2)
-  # MCP3 marks naive CD4 T cells and CD14+ Mono
-  boxplot(-R$scores$Tcell$MCP3~R$scores$Tcell$cell.subtypes,xlab = "",ylab = "MCP3",las=2)
-  boxplot(-R$scores$Myeloid$MCP3~R$scores$Myeloid$cell.subtypes,xlab = "",ylab = "MCP3",las=2)
+  boxplot(-R$scores$A$MCP1~R$scores$A$cell.subtypes,xlab = "",ylab = "MCP1",las=2)
+  boxplot(-R$scores$B$MCP1~R$scores$B$cell.subtypes,xlab = "",ylab = "MCP1",las=2)
 ```
 
 
