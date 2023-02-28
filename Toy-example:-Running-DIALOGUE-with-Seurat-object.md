@@ -1,4 +1,4 @@
-Here we will show how to run [DIALOGUE](https://www.nature.com/articles/s41587-022-01288-0) with a Seurat object, using the [PBMC dataset](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html).
+Here we will show how to run [DIALOGUE](https://www.nature.com/articles/s41587-022-01288-0) with a Seurat object, using a toy example based on the [PBMC dataset](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html).
 
 Note that this is a rundown on code provided in `DIALOGUE_SeuratExample`. For testing use the code below and make sure you get the same results
 
