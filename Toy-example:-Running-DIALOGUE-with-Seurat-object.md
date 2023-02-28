@@ -46,7 +46,7 @@ Next we will generate cell type specific objects compatible with DIALOGUE and wi
                     k = 2, # number of MCPs to identify
                     results.dir = results.dir,
                     spatial.flag = F, plot.flag = T,
-                    conf = "cellQ")# any potential confounders DIALOGUE needs to account for; default is "cellQ" 
+                    conf = "cellQ")
   
   
 ```
