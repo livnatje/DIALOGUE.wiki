@@ -35,7 +35,6 @@ Next we will generate cell type specific objects compatible with DIALOGUE and wi
 `DIALOGUE_make.cell.type.seurat` gets as input the Seurat object, subsets it to include only the cell type of interest and prepares it as input for DIALOGUE. 
 
 ```{r}
-  
   r1<- DIALOGUE_make.cell.type.seurat(obj, cell.subtypes = c("Naive CD4 T","Memory CD4 T","CD8 T","NK"), name = "A")
   r2<- DIALOGUE_make.cell.type.seurat(obj, cell.subtypes = c("CD14+ Mono","FCGR3A+ Mono","DC","B"), name = "B")
   
