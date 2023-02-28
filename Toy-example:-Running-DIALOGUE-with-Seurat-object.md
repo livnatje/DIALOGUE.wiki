@@ -47,8 +47,6 @@ Next we will generate cell type specific objects compatible with DIALOGUE and wi
                     results.dir = results.dir,
                     spatial.flag = F, plot.flag = T,
                     conf = "cellQ")
-  
-  
 ```
 
 Because of the way we simulated the data, we can see that the MCPs in this case mark specific cell subtypes, as expected.
