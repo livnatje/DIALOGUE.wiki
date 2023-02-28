@@ -5,9 +5,9 @@ Note that this is a rundown on code provided in `DIALOGUE_SeuratExample`. For te
 ```{r}
   R <- DIALOGUE_SeuratExample(outputdir)
   print(R$MCPs$MCP1$A.up)
-  [1] "BLK"     "CD8A"    "CD8B"    "CPNE2"   "GZMK"    "LAG3"    "MT-ND1"  "SLC4A10"
+  [1] "C1orf162" "TMSB10"  
   print(R$MCPs$MCP1$A.down)
-  1] "C1orf162" "PTMA"     "TMSB10"
+  [1] "BLK"      "CD8A"     "CD8B"     "CPNE2"    "CXCR6"    "GZMK"     "HLA-DRB5" "LAG3"     "MT-CYB"   "SLC4A10" 
 ```
 
 
