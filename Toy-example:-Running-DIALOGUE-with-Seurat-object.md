@@ -15,10 +15,7 @@ Note that we always need to have a cell subtype information in the meta.data fie
 We also always need to have sample information in the meta.data field. Note that this is not real sample information, but is just generated for this example.
 
 ```{r}
-  obj<-DIALOGUE_example.initialize(installation.flag = F)
-  obj@meta.data$samples <- sample(c(paste0("sample",1:20)), size = ncol(pbmc3k), replace =TRUE)
-  obj@meta.data$cell.subtypes<-obj@meta.data$seurat_annotations
-  
+  obj@meta.data$samples <- sample(c(paste0("sample",1:16)), size = ncol(pbmc3k), replace =TRUE)
   b1<-is.element(obj@meta.data$cell.subtypes,c("Naive CD4 T","CD14+ Mono"))
   b2<-is.element(obj@meta.data$cell.subtypes,c("Memory CD4 T","FCGR3A+ Mono"))
   b3<-is.element(obj@meta.data$cell.subtypes,c("CD8 T","DC"))
@@ -26,8 +23,7 @@ We also always need to have sample information in the meta.data field. Note that
   obj@meta.data$samples[b1] <- sample(c(paste0("sample",1:5)), size = sum(b1), replace =TRUE)
   obj@meta.data$samples[b2] <- sample(c(paste0("sample",6:10)), size = sum(b2), replace =TRUE)
   obj@meta.data$samples[b3] <- sample(c(paste0("sample",11:12)), size = sum(b3), replace =TRUE)
-  obj@meta.data$samples[b4] <- sample(c(paste0("sample",13:14)), size = sum(b4), replace =TRUE)
-  
+  obj@meta.data$samples[b4] <- sample(c(paste0("sample",13:16)), size = sum(b4), replace =TRUE)  
 ```
 
 Next we will generate cell type specific objects compatible with DIALOGUE and will run DIALOGUE to identify MCPs spanning T cells and meyloid cells. Note that here we will use `DIALOGUE_make.cell.type.seurat` instead of `make.cell.type`.
@@ -44,21 +40,17 @@ Next we will generate cell type specific objects compatible with DIALOGUE and wi
                     main = "ToyExample",
                     k = 2, # number of MCPs to identify
                     results.dir = results.dir,
-                    spatial.flag = F, plot.flag = T,
+                    spatial.flag = F,plot.flag = T,
                     conf = "cellQ")
 ```
 
 Because of the way we simulated the data, we can see that the MCPs in this case mark specific cell subtypes, as expected.
 
 ```{r}
-  par(mfrow=c(1,2),oma = c(8, 1, 0, 5),xpd = T)
   # MCP1 marks CD8 T cells and DCs
-  boxplot(-R$scores$A$MCP1~R$scores$A$cell.subtypes,xlab = "",ylab = "MCP1",las=2)
-  boxplot(-R$scores$B$MCP1~R$scores$B$cell.subtypes,xlab = "",ylab = "MCP1",las=2)
   par(mfrow=c(1,2),oma = c(8, 1, 0, 5),xpd = T)
-  # MCP2 marks NK cells and B cells
-  boxplot(R$scores$A$MCP2~R$scores$A$cell.subtypes,xlab = "",ylab = "MCP2",las=2)
-  boxplot(R$scores$B$MCP2~R$scores$B$cell.subtypes,xlab = "",ylab = "MCP2",las=2)
+boxplot(R$scores$A$MCP1~R$scores$A$cell.subtypes,xlab = "",ylab = "MCP1",las=2)
+  boxplot(R$scores$B$MCP1~R$scores$B$cell.subtypes,xlab = "",ylab = "MCP1",las=2)
 ```
 
 
