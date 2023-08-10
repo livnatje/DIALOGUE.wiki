@@ -36,7 +36,20 @@ To run DIALOGUE, generate `rA` a list of the `cell.type` objects you want to inc
 
 Note that DIALOGUE will always find the same MCPs or a subset of them, no matter which `k` is used.
 
-If there are any potential confounders DIALOGUE needs to account for, specify them with `conf`. By default, it will just use the "cellQ" column. `pheno` is an optional input parameter to denote a specific phenotype should be tested for association with the MCPs identified. In this case it should also be provided as a column in the metadata of each cell type.
+If there are any potential confounders DIALOGUE needs to account for, specify them with `conf`. By default, it will just use the "cellQ" column.
+
+`pheno` is an optional input parameter to denote a specific phenotype should be tested for association with the MCPs identified. In this case it should also be provided as a column in the metadata of each cell type. For example:
+
+```R
+> head(rA$A@metadata[,-1])
+                            cellQ gender location clinical.status cell.subtypes pathology
+N7.EpiA.AAACGCACAATCGC 0.03746722 Female      Epi    Non-inflamed           TA2      TRUE
+N7.EpiA.AGATATTGATCGGT 0.09329337 Female      Epi    Non-inflamed           TA2      TRUE
+N7.EpiA.AGTCTACTTCTCTA 0.24291245 Female      Epi    Non-inflamed           TA2      TRUE
+N7.EpiA.ATATACGAAGTACC 0.15548895 Female      Epi    Non-inflamed           TA2      TRUE
+N7.EpiA.ATCTGTTGTCATTC 0.05832397 Female      Epi    Non-inflamed           TA2      TRUE
+N7.EpiA.ATTCCAACTTTGGG 0.17234919 Female      Epi    Non-inflamed           TA2      TRUE
+```
 
 See ```?DIALOGUE::DIALOGUE.run``` for more information.
 
