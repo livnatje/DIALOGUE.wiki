@@ -36,7 +36,7 @@ To run DIALOGUE, generate `rA` a list of the `cell.type` objects you want to inc
 
 Note that DIALOGUE will always find the same MCPs or a subset of them, no matter which `k` is used.
 
-If there are any potential confounders DIALOGUE needs to account for, specify them with `conf`. By default, it will just use the "cellQ" column.
+If there are any potential confounders DIALOGUE needs to account for, specify them with `conf`. By default, it will just use the "cellQ" column. `pheno` is an optional input parameter, in the case that there is a specific phenotype that should be tested for association with the MCPs. In this case it should also be provided as a column in the metadata of each cell type.
 
 See ```?DIALOGUE::DIALOGUE.run``` for more information.
 
