@@ -23,12 +23,15 @@ See `?DIALOGUE::make.cell.type` for more information.
 To run DIALOGUE, generate `rA` a list of the `cell.type` objects you want to include in the analysis ([see example](https://github.com/livnatje/DIALOGUE/wiki/Example)), decide how many MCPs you want to identify (`k`), and call:
 
 ```R
-R<-DIALOGUE.run(rA = rA, # list of cell.type objects
-                main = "My.data",
-                k = 3, # number of MCPs to identify
-                results.dir = "DIALOGUE.results/", 
-                conf = c("gender","sample.quality","cellQ"), # any potential confounders DIALOGUE needs to account for; default is "cellQ" 
-                pheno = "pathology") # if there is a specific phenotype of interest, specify it here, and DIALOGUE will test its association with the resulting MCPs
+> param <- DLG.get.param(k = 3, 
+                         results.dir = "DLG.results/", 
+                         conf = c("gender","sample.quality","cellQ"), # Confounding factors
+                         pheno = "pathology") # Phenotype (optional)
+
+> R<-DIALOGUE.run(rA = rA, # list of cell.type objects
+                  main = "RunName",
+                  param = param)
+              
 ```
 
 Note that DIALOGUE will always find the same MCPs or a subset of them, no matter which `k` is used.
