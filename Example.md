@@ -19,27 +19,51 @@ B 1      cell.type S4
 C 1      cell.type S4  
 ```
 
-Run DIALOGUE to find multicellular programs (MCPs):
+Call `DLG.get.param` to generate a list of input parameters for DIALOGUE. See `?DLG.get.param` for more information about the different input parameters. You can use the default parameters and just define the
+
+`k` - the number of MCPs to identify
+`results.dir` - output directory
+`conf` - confounding factors to account for in the HLM step (default is "cellQ")
+`pheno` (optional) - the phenotype to examine associations with the MCPs
+
 ```R
-R<-DIALOGUE.run(rA = rA,main = "test",k = 2,results.dir = "~/Desktop/DIALOGUE.results/",
-                plot.flag = T,conf = "cellQ",pheno = "pathology",n.genes = 100)
+param<-DLG.get.param(k = 2,results.dir = "~/Desktop/DLG/Results/",
+                     conf = "cellQ",pheno = "pathology")
 ```
 
+Run DIALOGUE to find multicellular programs (MCPs):
+```R
+
+> R<-DIALOGUE.run(rA = rA,main = "toyExample",param = param, plot.flag = T)
+
+"#************DIALOGUE Step I: PMD ************#"
+"A: Removing 0 of 30 features."
+"B: Removing 0 of 30 features."
+"C: Removing 0 of 30 features."
+"#************DIALOGUE Step II: HLM ************#"
+"y ~ (1 | samples) + x + cellQ + tme.qc"
+"#************DIALOGUE Step II (multilevel modeling): A vs. B ************#"
+"2 MCPs identified for these cell types."
+"#************Finalizing the scores************#"
+
+```
 The output will include the `MCPs`
 
 ```R
 > summary(R)
                Length Class  Mode     
 name            1     -none- character
-param          10     -none- list     
+param          24     -none- list     
 cell.types      3     -none- character
 k               4     -none- numeric  
+emp.p           6     -none- numeric  
 MCP.cell.types  2     -none- list     
 gene.pval       3     -none- list     
 pref            3     -none- list     
 scores          3     -none- list     
+MCPs.full       5     -none- list     
 MCPs            5     -none- list     
-phenoZ          8     -none- numeric 
+phenoZ          8     -none- numeric  
 
 # The gene sets in MCP1 and MCP2
 > summary(unlist(R$MCPs,recursive = F))
@@ -70,16 +94,9 @@ MCP2.C.down  97    -none- character
 [65] "PKP2"      "PPP1CB"    "PPP3CA"    "PRAC1"     "PRKACB"    "PTBP3"     "RBM47"     "RPL34"    
 [73] "RPL37"     "RPL39"     "RPS29"     "S100A6"    "SEC61G"    "SLC12A2"   "SLC26A2"   "SLC38A1"  
 [81] "SLC4A4"    "SPINK1"    "SPINK5"    "SPON1"     "SULT1B1"   "TBL1XR1"   "TM9SF3"    "TRA2A"    
-[89] "TSPAN8"    "TSPYL1"    "UHMK1"     "UQCRB"     "USMG5"     "WFDC2"     "XIST" 
+[89] "TSPAN8"    "TSPYL1"    "UHMK1"     "UQCRB"     "USMG5"     "WFDC2"     "XIST"
 
 ```
-
-MCP scores across the cell types
-
-```R
-hist(R$scores$A$MCP1,100,xlab = "MCP1 (cell type A)",main = "MCP1")
-```
-<img src="https://github.com/livnatje/DIALOGUE/blob/master/Images/MCP1.png" width=300 />
 
 The MCPs' association with a specific phenotype of interest, given as `phenoZ` in `DIALOGUE.run`. The magnitude of the value is  -log<sub>10</sub>(p-value) and its sign denotes whether the association is positive or negative.
 
@@ -94,4 +111,4 @@ All -3.86  0.86
 
 In this toy example, MCP2 shows a strong inverse association with the phenotype, particularly in cell type A, while MCP1 shows a positive association with the phenotype across all cell types and particularly in cell type C. 
 
-A file with the plots will be at `"~/Desktop/DIALOGUE.results/test.pdf"` and the results will be saved to `"~/Desktop/DIALOGUE.results/DIALOGUE_test.rds"`.
+A file with the plots will be at `"~/Desktop/DLG/Results/DLG.output_toyExample.pdf"` and the results will be saved to `"~/Desktop/DLG/Results/DLG.output_toyExample.rds"`.
