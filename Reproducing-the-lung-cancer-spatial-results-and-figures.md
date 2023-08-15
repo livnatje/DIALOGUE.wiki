@@ -1,4 +1,4 @@
-The code to reproduce the spatial MCPs and figures for the lung cancer data (He et al., 2022) is provided here.
+The code to reproduce the spatial MCPs and figures for the lung cancer data (He et al., 2022) is provided [here](https://github.com/livnatje/DIALOGUE/blob/master/Scripts/DLG_repro_SMI.R).
 
 Download the data from the [single cell portal](  https://singlecell.broadinstitute.org/single_cell/data/public/SCP958/dialogue?filename=DLG.input_LungCancer.SMI.rds.zip). Place the zip file in a "Data" folder in your work directory (`workdir`) and unzip.
 
