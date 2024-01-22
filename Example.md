@@ -27,8 +27,8 @@ Call `DLG.get.param` to generate a list of input parameters for DIALOGUE. See `?
 `pheno` (optional) - the phenotype to examine associations with the MCPs
 
 ```R
-param<-DLG.get.param(k = 2,results.dir = "~/Desktop/DLG/Results/",n.genes = 100,
-                     conf = "cellQ",pheno = "pathology")
+param<-DLG.get.param(k = 2,results.dir = "~/Desktop/DLG/Results/",
+                     n.genes = 100,conf = "cellQ",pheno = "pathology")
 ```
 
 Run DIALOGUE to find multicellular programs (MCPs):
